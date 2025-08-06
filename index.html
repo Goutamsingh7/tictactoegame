@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe - Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔊 Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- 🔊 Background Music -->
+  <audio id="bg-music" autoplay loop preload="auto">
+    <source src="bg-music.mp3" type="audio/mp3" />
+    Your browser does not support the audio element.
+  </audio>
+  <button id="music-toggle">🔊 Music</button>
+
+  <h1 class="title">Tic Tac Toe</h1>
+
+  <div id="mode-select">
+    <label for="mode">Choose Mode:</label>
+    <select id="mode">
+      <option value="pvp">Player vs Player</option>
+      <option value="easy">Play vs Bot (Easy)</option>
+      <option value="medium">Play vs Bot (Medium)</option>
+      <option value="hard">Play vs Bot (Hard)</option>
+    </select>
+  </div>
+
+  <div id="turn-select">
+    <label for="firstTurn">Who Plays First?</label>
+    <select id="firstTurn">
+      <option value="player">Player</option>
+      <option value="bot">Bot</option>
+    </select>
+  </div>
+
+  <button id="start-btn">Start Game</button>
+
+  <!-- 🔧 Script -->
+  <script>
+    const startBtn = document.getElementById('start-btn');
+    startBtn.addEventListener('click', () => {
+      const mode = document.getElementById('mode').value;
+      const firstTurn = document.getElementById('firstTurn').value;
+      window.location.href = `game.html?mode=${mode}&firstTurn=${firstTurn}`;
+    });
+
+    // 🎵 Music Toggle
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('music-toggle');
+    let isMuted = false;
+
+    musicToggleBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      bgMusic.muted = isMuted;
+      musicToggleBtn.textContent = isMuted ? '🔇 Music' : '🔊 Music';
+    });
+
+    // Ensure background music plays on user interaction
+    document.addEventListener("click", () => {
+      if (bgMusic.paused && !isMuted) {
+        bgMusic.play();
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>

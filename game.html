@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Tic Tac Toe - Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h1 class="title">Tic Tac Toe</h1>
+    <button id="restart">Restart</button>
+    <video autoplay muted loop id="bg-video">
+        <source src="background.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="game-container">
+        <!-- grid and elements -->
+    <div class="game">
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+        <div class="cell" data-cell></div>
+    </div>
+    <div id="winning-message" class="hidden">
+        <p id="message-text"></p>
+    </div>
+    </div>
+    <audio id="bg-music" autoplay loop preload="auto">
+        <source src="bg-music.mp3" type="audio/mp3" />
+        Your browser does not support the audio element.
+    </audio>
+    <button id="music-toggle">🔊 Music</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
